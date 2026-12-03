@@ -1,17 +1,14 @@
 vim.filetype.add {
   extension = {
     props = "xml",
+    gotmpl = "gotmpl",
+    podspec = "ruby",
   },
   filename = {
     ["qwerty.txt"] = "kinesis",
     ["dvorak.txt"] = "kinesis",
     [".envrc"] = "sh",
-  },
-}
-
-vim.filetype.add {
-  extension = {
-    gotmpl = "gotmpl",
+    Podfile = "ruby",
   },
   pattern = {
     [".*/templates/.*%.tpl"] = "helm",
