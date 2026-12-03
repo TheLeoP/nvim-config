@@ -57,6 +57,7 @@ local ensure_langs = {
   "http",
   "kotlin",
   "rust",
+  "swift",
 
   "doxygen",
   "re2c",
