@@ -400,7 +400,10 @@ api.nvim_create_autocmd("WinEnter", {
     vim.wo[win].numberwidth = 5
   end,
 })
-
+_G._personal_cmdwin_statuscolumn = function()
+  if vim.v.relnum == 0 then return "%#NonText#:%#MiniStatuscolumnSepCursor#🭲" end
+  return "%#NonText#:%#MiniStatuscolumnSep#🭲"
+end
 api.nvim_create_autocmd("CmdwinEnter", {
   group = statuscolumn_group,
   callback = function()
@@ -408,6 +411,17 @@ api.nvim_create_autocmd("CmdwinEnter", {
     vim.wo[win].numberwidth = 1
     vim.wo[win].signcolumn = "no"
     vim.wo[win].foldcolumn = "0"
-    vim.wo[win].statuscolumn = "%#NonText#:%#MiniStatuscolumnSep#🭲"
+    vim.wo[win].statuscolumn = "%{%v:lua._personal_cmdwin_statuscolumn()%}"
+  end,
+})
+api.nvim_create_autocmd("FileType", {
+  pattern = "help",
+  group = statuscolumn_group,
+  callback = function()
+    local win = vim.api.nvim_get_current_win()
+
+    vim.wo[win].numberwidth = 1
+    vim.wo[win].signcolumn = "no"
+    vim.wo[win].foldcolumn = "1"
   end,
 })
