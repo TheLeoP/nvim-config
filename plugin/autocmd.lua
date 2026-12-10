@@ -5,7 +5,7 @@ vim.api.nvim_create_autocmd("TextYankPost", {
   desc = "Highlights yanked area",
   callback = function()
     -- Setting a priority higher than the LSP references one.
-    vim.highlight.on_yank { higroup = "Visual", priority = 4200 }
+    vim.hl.hl_op { higroup = "Visual", priority = 4200 }
   end,
 })
 
@@ -17,7 +17,7 @@ vim.api.nvim_create_autocmd("CmdwinEnter", {
   end,
 })
 
-vim.api.nvim_create_autocmd("Filetype", {
+vim.api.nvim_create_autocmd("FileType", {
   group = vim.api.nvim_create_augroup("Format options", { clear = true }),
   desc = "Remove unwanted flags from format options",
   callback = function()
