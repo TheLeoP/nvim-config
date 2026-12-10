@@ -15,6 +15,8 @@ vim.keymap.set("n", "<c-l>", function()
 
   require("personal.util.general").clear_system_notifications()
 
+  local mc_ns = vim.api.nvim_create_namespace "nvim.multicursor"
+  vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
   vim.cmd.normal { vim.keycode "<c-l>", bang = true }
 end)
 vim.notify = require "notify"
