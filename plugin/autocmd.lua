@@ -1,7 +1,8 @@
 local uv = vim.uv
 
+local group = vim.api.nvim_create_augroup("personal-basic.autocmds", { clear = true })
 vim.api.nvim_create_autocmd("TextYankPost", {
-  group = vim.api.nvim_create_augroup("HighlightOnYank", { clear = true }),
+  group = group,
   desc = "Highlights yanked area",
   callback = function()
     -- Setting a priority higher than the LSP references one.
@@ -10,7 +11,7 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 })
 
 vim.api.nvim_create_autocmd("CmdwinEnter", {
-  group = vim.api.nvim_create_augroup("ExecuteCmdAndStay", { clear = true }),
+  group = group,
   desc = "Execute command and stay in the command-line window",
   callback = function(args)
     vim.keymap.set({ "n", "i" }, "<S-CR>", "<cr>q:", { buffer = args.buf })
@@ -18,7 +19,7 @@ vim.api.nvim_create_autocmd("CmdwinEnter", {
 })
 
 vim.api.nvim_create_autocmd("FileType", {
-  group = vim.api.nvim_create_augroup("Format options", { clear = true }),
+  group = group,
   desc = "Remove unwanted flags from format options",
   callback = function()
     vim.o.formatoptions = "qjl1rn"
@@ -26,7 +27,7 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 vim.api.nvim_create_autocmd("TermOpen", {
-  group = vim.api.nvim_create_augroup("Terminal", { clear = true }),
+  group = group,
   desc = "Terminal related settings",
   callback = function(args)
     -- NOTE: disable fold inside terminal https://github.com/neovim/neovim/issues/20726
@@ -40,7 +41,7 @@ vim.api.nvim_create_autocmd("TermOpen", {
 })
 
 vim.api.nvim_create_autocmd("BufNewFile", {
-  group = vim.api.nvim_create_augroup("templates", { clear = true }),
+  group = group,
   desc = "Load template file",
   callback = function(args)
     local luasnip = require "luasnip"
@@ -78,9 +79,8 @@ vim.api.nvim_create_autocmd("BufNewFile", {
 })
 
 -- show cursor line only in active window
-local cursorline_augroup = vim.api.nvim_create_augroup("cursorline-active-window", { clear = true })
 vim.api.nvim_create_autocmd("WinEnter", {
-  group = cursorline_augroup,
+  group = group,
   callback = function()
     local win = vim.api.nvim_get_current_win()
     -- Schedule to preserve the correct order of events when synchronously
@@ -95,7 +95,7 @@ vim.api.nvim_create_autocmd("WinEnter", {
   end,
 })
 vim.api.nvim_create_autocmd("WinLeave", {
-  group = cursorline_augroup,
+  group = group,
   callback = function()
     local win = vim.api.nvim_get_current_win()
     -- Copying the current window options seems to be done after `WinLeave`

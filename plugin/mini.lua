@@ -395,8 +395,19 @@ api.nvim_create_autocmd("WinEnter", {
   group = statuscolumn_group,
   callback = function(args)
     local win = api.nvim_get_current_win()
-    if vim.wo[win].numberwidth == 5 then return end
-    if api.nvim_buf_line_count(args.buf) < 1000 then return end
+    local count = api.nvim_buf_line_count(args.buf)
+    if count < 1000 then return vim.wo[win].numberwidth == 4 end
     vim.wo[win].numberwidth = 5
+  end,
+})
+
+api.nvim_create_autocmd("CmdwinEnter", {
+  group = statuscolumn_group,
+  callback = function()
+    local win = vim.api.nvim_get_current_win()
+    vim.wo[win].numberwidth = 1
+    vim.wo[win].signcolumn = "no"
+    vim.wo[win].foldcolumn = "0"
+    vim.wo[win].statuscolumn = "%#NonText#:%#MiniStatuscolumnSep#🭲"
   end,
 })
