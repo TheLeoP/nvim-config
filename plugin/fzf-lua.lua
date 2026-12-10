@@ -166,19 +166,6 @@ end
 
 keymap.set("n", "<leader>fp", projects, { desc = "Find projects" })
 
----@param idx integer
-local spell_on_choice = vim.schedule_wrap(function(idx)
-  if type(idx) ~= "number" then return end
-  vim.cmd.normal { ("%dz="):format(idx), bang = true }
-end)
-
-local spellsuggest_select = function()
-  if vim.v.count > 0 then return spell_on_choice(vim.v.count) end
-  require("fzf-lua").spell_suggest()
-end
-
-keymap.set("n", "z=", spellsuggest_select, { desc = "Shows spelling suggestions" })
-
 keymap.set("n", "<leader>fgb", fzf.git_branches)
 keymap.set("n", "<leader>fgc", fzf.git_bcommits)
 keymap.set("n", "<leader>fgC", fzf.git_commits)
