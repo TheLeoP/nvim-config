@@ -401,8 +401,9 @@ api.nvim_create_autocmd("WinEnter", {
   end,
 })
 _G._personal_cmdwin_statuscolumn = function()
-  if vim.v.relnum == 0 then return "%#NonText#:%#MiniStatuscolumnSepCursor#🭲" end
-  return "%#NonText#:%#MiniStatuscolumnSep#🭲"
+  local type = vim.fn.getcmdwintype()
+  if vim.v.relnum == 0 then return ("%%#NonText#%s%%#MiniStatuscolumnSepCursor#🭲"):format(type) end
+  return ("%%#NonText#%s%%#MiniStatuscolumnSep#🭲"):format(type)
 end
 api.nvim_create_autocmd("CmdwinEnter", {
   group = statuscolumn_group,
