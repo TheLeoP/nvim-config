@@ -64,7 +64,7 @@ require("conform").setup {
     }
   end,
 }
-vim.o.formatexpr = "v:lua.require'conform'.formatexpr()"
+vim.o.formatexpr = require("conform").formatexpr
 
 vim.keymap.set("n", "<leader>tf", function()
   format_options.autoformat = not format_options.autoformat

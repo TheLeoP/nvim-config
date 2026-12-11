@@ -75,7 +75,7 @@ end, { desc = "Prev error" })
 
 -- : operator
 keymap.set({ "n", "x" }, "<leader>.", function()
-  vim.o.operatorfunc = "v:lua.require'personal.op'.command"
+  vim.o.operatorfunc = require("personal.op").command
   return "g@"
 end, { expr = true })
 
@@ -115,17 +115,13 @@ for _, num in ipairs { 1, 2, 3, 4, 5, 6, 7, 8, 9 } do
   end)
 end
 
-local function eval_in_last_term_opfuc()
-  vim.o.operatorfunc = "v:lua.require'personal.util.general'.eval_in_last_term"
-  return "g@"
-end
-
 keymap.set({ "x", "n" }, "<leader>mt", function()
-  return eval_in_last_term_opfuc()
+  vim.o.operatorfunc = require("personal.util.general").eval_in_last_term
+  return "g@"
 end, { expr = true, desc = "[M]isc send to [t]erm" })
-
 keymap.set("n", "<leader>mtt", function()
-  return eval_in_last_term_opfuc() .. "_"
+  vim.o.operatorfunc = require("personal.util.general").eval_in_last_term
+  return "g@_"
 end, { expr = true, desc = "[M]isc send to [t]erm (line)" })
 
 -- on insert mode, create a new undo block on each character

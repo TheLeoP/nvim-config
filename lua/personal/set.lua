@@ -69,7 +69,7 @@ wo.foldcolumn = "1"
 o.foldlevelstart = 99
 o.foldmethod = "expr"
 wo.foldtext = ""
-wo.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+wo.foldexpr = vim.treesitter.foldexpr
 
 local arrows = require("personal.icons").arrows
 

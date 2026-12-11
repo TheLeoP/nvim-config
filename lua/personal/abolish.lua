@@ -6,7 +6,7 @@ local M = {}
 
 ---@return 'g@'
 function M.coerce()
-  vim.o.operatorfunc = "v:lua.require'personal.abolish'.coerce_operatorfunc"
+  vim.o.operatorfunc = require("personal.abolish").coerce_operatorfunc
   return "g@"
 end
 
