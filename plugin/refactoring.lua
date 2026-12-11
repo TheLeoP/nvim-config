@@ -1,5 +1,4 @@
 vim.pack.add {
-  -- NOTE: check if no other plugin depends on async.nvim when removing plugin
   {
     src = "https://github.com/theprimeagen/refactoring.nvim",
     version = "develop",

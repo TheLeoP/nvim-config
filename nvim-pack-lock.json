@@ -4,10 +4,6 @@
       "rev": "8f449f085441b134cc7c14f7b4cb55b881f6871a",
       "src": "https://github.com/L3MON4D3/LuaSnip"
     },
-    "async.nvim": {
-      "rev": "028d843a892b4920d8306216369aeee9fbcebae5",
-      "src": "https://github.com/lewis6991/async.nvim"
-    },
     "blink.cmp": {
       "rev": "78336bc89ee5365633bcf754d93df01678b5c08f",
       "src": "https://github.com/saghen/blink.cmp",
