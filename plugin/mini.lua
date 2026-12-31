@@ -396,7 +396,10 @@ api.nvim_create_autocmd("WinEnter", {
   callback = function(args)
     local win = api.nvim_get_current_win()
     local count = api.nvim_buf_line_count(args.buf)
-    if count < 1000 then return vim.wo[win].numberwidth == 4 end
+    if count < 1000 then
+      vim.wo[win].numberwidth = 4
+      return
+    end
     vim.wo[win].numberwidth = 5
   end,
 })
