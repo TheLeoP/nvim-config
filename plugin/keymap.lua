@@ -67,10 +67,22 @@ keymap.set("n", "<c-w>d", function()
 end)
 
 keymap.set("n", "]e", function()
-  vim.diagnostic.jump { count = 1, severity = vim.diagnostic.severity.ERROR, float = true }
+  vim.diagnostic.jump {
+    count = 1,
+    severity = vim.diagnostic.severity.ERROR,
+    on_jump = function()
+      vim.diagnostic.open_float { source = true }
+    end,
+  }
 end, { desc = "Next error" })
 keymap.set("n", "[e", function()
-  vim.diagnostic.jump { count = -1, severity = vim.diagnostic.severity.ERROR, float = true }
+  vim.diagnostic.jump {
+    count = -1,
+    severity = vim.diagnostic.severity.ERROR,
+    on_jump = function()
+      vim.diagnostic.open_float { source = true }
+    end,
+  }
 end, { desc = "Prev error" })
 
 -- : operator
